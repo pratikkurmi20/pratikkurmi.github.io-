@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratik Kurmi — Senior Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0E0D0B; --ink2: #4A4540; --ink3: #9A948C;
+    --cream: #FAF7F2; --cream2: #F2EDE4;
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #1D9E75;
+    --gold: #C9A84C; --gold-light: #F5E6C0;
+    --border: rgba(14,13,11,0.09); --border2: rgba(14,13,11,0.16);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,247,242,0.95); backdrop-filter: blur(10px); padding: 1.1rem 3.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 0.5px solid var(--border); }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-mid); }
+  .nav-name { font-family: 'Playfair Display', serif; font-size: 1rem; letter-spacing: 0.04em; font-weight: 400; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink2); font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal-mid); }
+  .nav-cta { padding: 0.55rem 1.4rem; border: 0.5px solid var(--teal-mid); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal-mid); font-weight: 400; transition: all 0.25s; cursor: pointer; background: transparent; border-radius: 2px; }
+  .nav-cta:hover { background: var(--teal-mid); color: #fff; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 8rem 3.5rem 5rem; gap: 4rem; position: relative; overflow: hidden; }
+  .hero-watermark { position: absolute; top: 50%; right: -2%; transform: translateY(-50%); font-family: 'Playfair Display', serif; font-size: clamp(10rem, 20vw, 16rem); font-weight: 700; font-style: italic; color: transparent; -webkit-text-stroke: 0.5px rgba(15,110,86,0.07); line-height: 1; pointer-events: none; user-select: none; white-space: nowrap; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 0.4rem 1rem; border: 0.5px solid var(--teal-mid); border-radius: 50px; margin-bottom: 1.75rem; }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-mid); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero-badge-text { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal-mid); font-weight: 400; }
+  .hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5.5vw, 5rem); font-weight: 400; line-height: 0.95; color: var(--ink); margin-bottom: 0.3rem; }
+  .hero-h1 em { font-style: italic; color: var(--teal-mid); }
+  .hero-role { font-family: 'Playfair Display', serif; font-size: clamp(0.9rem, 1.8vw, 1.35rem); font-style: italic; color: var(--ink3); margin-bottom: 2rem; letter-spacing: 0.03em; }
+  .hero-line { width: 3.5rem; height: 1px; background: var(--teal-mid); margin-bottom: 1.75rem; }
+  .hero-bio { font-size: 0.95rem; color: var(--ink2); line-height: 1.85; max-width: 42ch; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-actions { display: flex; align-items: center; gap: 1.5rem; }
+  .btn-primary { padding: 0.9rem 2.2rem; background: var(--teal); color: #fff; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400; border: none; cursor: pointer; border-radius: 2px; transition: background 0.25s; font-family: 'DM Sans', sans-serif; }
+  .btn-primary:hover { background: var(--teal-mid); }
+  .btn-ghost { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink2); font-weight: 400; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; }
+  .btn-ghost:hover { color: var(--teal-mid); }
+  .hero-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .hero-img-box { width: 100%; height: 380px; border-radius: 4px; overflow: hidden; border: 0.5px solid var(--border); background: var(--cream2); position: relative; }
+  .hero-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: bottom center; transition: transform 0.6s ease; display: block; }
+  .hero-img-box:hover img { transform: scale(1.03); }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { padding: 1.5rem; border: 0.5px solid var(--border2); background: var(--cream2); border-radius: 4px; position: relative; overflow: hidden; }
+  .stat-card::after { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--teal-mid); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 400; color: var(--teal); line-height: 1; }
+  .stat-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); margin-top: 0.3rem; }
+  .exp-card { padding: 1.5rem; border: 0.5px solid var(--border); background: #fff; border-radius: 4px; }
+  .exp-title { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink3); margin-bottom: 1rem; }
+  .exp-item { display: flex; align-items: center; gap: 10px; padding: 0.6rem 0; border-bottom: 0.5px solid var(--border); }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal-mid); flex-shrink: 0; }
+  .exp-company { font-size: 0.82rem; font-weight: 400; color: var(--ink); }
+  .exp-period { font-size: 0.7rem; color: var(--ink3); margin-left: auto; white-space: nowrap; }
+  .scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .scroll-text { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink3); }
+  .scroll-bar { width: 1px; height: 2.5rem; background: var(--teal-mid); animation: scrollPulse 1.8s ease-in-out infinite; }
+  @keyframes scrollPulse { 0% { transform: scaleY(1); opacity: 0.3; } 50% { opacity: 1; } 100% { transform: scaleY(0.3); opacity: 0; } }
+
+  /* SECTIONS */
+  section { padding: 6rem 3.5rem; }
+  .sec-label { font-size: 0.6rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--teal-mid); font-weight: 400; margin-bottom: 0.75rem; display: block; }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 0.5rem; }
+  .sec-title em { font-style: italic; color: var(--teal-mid); }
+
+  /* ABOUT */
+  .about-section { background: var(--ink); color: var(--cream); }
+  .about-section .sec-label { color: #5DCAA5; }
+  .about-section .sec-title { color: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; margin-top: 3.5rem; align-items: start; }
+  .about-text { font-size: 0.98rem; line-height: 1.95; color: rgba(250,247,242,0.7); }
+  .about-text p + p { margin-top: 1.2rem; }
+  .about-highlight { margin-top: 2rem; padding: 1.5rem; border-left: 2px solid var(--teal-mid); background: rgba(29,158,117,0.07); }
+  .about-highlight p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: rgba(250,247,242,0.85); line-height: 1.6; }
+  .edu-title { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: #5DCAA5; margin-bottom: 1.25rem; }
+  .edu-item { padding: 1.1rem 0; border-bottom: 0.5px solid rgba(250,247,242,0.1); }
+  .edu-item:first-of-type { padding-top: 0; }
+  .edu-year { font-size: 0.65rem; color: #5DCAA5; font-weight: 400; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
+  .edu-name { font-size: 0.88rem; color: rgba(250,247,242,0.85); font-weight: 300; }
+  .lang-section { margin-top: 2.5rem; }
+  .lang-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .lang-tag { padding: 0.35rem 0.9rem; border: 0.5px solid rgba(93,202,165,0.35); border-radius: 50px; font-size: 0.72rem; color: rgba(250,247,242,0.65); letter-spacing: 0.08em; }
+
+  /* SKILLS */
+  .skills-intro { max-width: 48ch; font-size: 0.95rem; color: var(--ink2); line-height: 1.8; margin-bottom: 3.5rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border: 0.5px solid var(--border); }
+  .skill-card { padding: 2rem 1.75rem; border: 0.5px solid var(--border); background: var(--cream); transition: background 0.3s; position: relative; overflow: hidden; }
+  .skill-card:hover { background: #fff; }
+  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--teal-mid); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 400; font-style: italic; color: rgba(15,110,86,0.18); margin-bottom: 0.75rem; line-height: 1; }
+  .skill-name { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; color: var(--ink); margin-bottom: 0.45rem; }
+  .skill-desc { font-size: 0.82rem; color: var(--ink3); line-height: 1.6; }
+
+  /* WORK */
+  .work-section { background: var(--ink); }
+  .work-section .sec-label { color: #5DCAA5; }
+  .work-section .sec-title { color: var(--cream); }
+  .work-note { font-size: 0.85rem; color: rgba(250,247,242,0.4); margin-top: 0.5rem; margin-bottom: 3.5rem; max-width: 50ch; line-height: 1.7; }
+    .work-category { margin-bottom: 4rem; }
+  .work-category:last-child { margin-bottom: 0; }
+  .work-cat-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-style: italic; color: var(--teal-mid); margin-bottom: 1.5rem; letter-spacing: 0.05em; font-weight: 400; }
+  .work-slider { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1.5rem; scrollbar-width: thin; scrollbar-color: rgba(93,202,165,0.4) transparent; }
+  .work-slider::-webkit-scrollbar { height: 6px; }
+  .work-slider::-webkit-scrollbar-thumb { background: rgba(93,202,165,0.4); border-radius: 10px; }
+  .work-slider::-webkit-scrollbar-track { background: rgba(250,247,242,0.05); }
+  .work-slide { flex: 0 0 85%; max-width: 600px; scroll-snap-align: center; border-radius: 4px; overflow: hidden; position: relative; background: #111; aspect-ratio: 16/10; border: 0.5px solid rgba(250,247,242,0.1); transition: transform 0.3s; }
+  @media (min-width: 768px) { .work-slide { flex: 0 0 45%; scroll-snap-align: start; } }
+  .work-slide img, .work-slide video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; display: block; }
+  .work-slide:hover img, .work-slide:hover video { transform: scale(1.04); }
+    .slide-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 2.5rem 1rem 1rem; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: rgba(250,247,242,0.9); font-size: 0.85rem; font-weight: 300; pointer-events: none; z-index: 2; }
+  .work-slide img, .work-slide video { cursor: pointer; }
+
+  /* LIGHTBOX */
+  .lightbox { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background-color: rgba(14,13,11,0.95); backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.3s ease; }
+  .lightbox.show { display: flex; align-items: center; justify-content: center; opacity: 1; }
+  .lightbox-close { position: absolute; top: 20px; right: 35px; color: #fff; font-size: 40px; font-weight: 300; transition: 0.3s; cursor: pointer; z-index: 1000; line-height: 1; }
+  .lightbox-close:hover { color: var(--teal-mid); }
+  .lightbox-img, .lightbox-video { max-width: 90%; max-height: 90vh; border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); display: none; object-fit: contain; transform: scale(0.95); transition: transform 0.3s ease; }
+  .lightbox.show .lightbox-img, .lightbox.show .lightbox-video { transform: scale(1); }
+
+  /* TIMELINE */
+  .timeline { margin-top: 3.5rem; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 180px; top: 0; bottom: 0; width: 0.5px; background: var(--border2); }
+  .tl-item { display: grid; grid-template-columns: 180px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 0.5px solid var(--border); position: relative; }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-dot { position: absolute; left: 180px; top: 2.75rem; width: 8px; height: 8px; border-radius: 50%; background: var(--teal-mid); transform: translateX(-50%); z-index: 1; }
+  .tl-date { font-size: 0.72rem; color: var(--ink3); letter-spacing: 0.08em; line-height: 1.5; padding-right: 1rem; text-align: right; margin-top: 0.1rem; }
+  .tl-date span { display: block; font-size: 0.62rem; color: var(--teal-mid); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .tl-company { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-mid); font-weight: 400; margin-bottom: 0.35rem; }
+  .tl-role { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 400; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.3; }
+  .tl-desc { font-size: 0.88rem; color: var(--ink2); line-height: 1.75; }
+
+  /* CONTACT */
+  .contact-section { background: var(--ink); text-align: center; padding: 8rem 3.5rem; }
+  .contact-section .sec-label { color: #5DCAA5; }
+  .contact-section .sec-title { color: var(--cream); margin: 0 auto 1rem; }
+  .contact-sub { font-size: 0.95rem; color: rgba(250,247,242,0.5); max-width: 38ch; margin: 0 auto 3.5rem; line-height: 1.8; }
+  .contact-row { display: flex; justify-content: center; align-items: center; gap: 4rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .contact-item-label { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(250,247,242,0.3); margin-bottom: 0.4rem; }
+  .contact-item-value { font-size: 0.95rem; color: rgba(250,247,242,0.75); font-weight: 300; }
+  .contact-item-value a { color: rgba(93,202,165,0.9); }
+  .contact-divider-v { width: 0.5px; height: 3rem; background: rgba(250,247,242,0.1); }
+  .contact-cta-row { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-teal { padding: 1rem 2.5rem; background: var(--teal-mid); color: #fff; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400; border: none; cursor: pointer; border-radius: 2px; transition: background 0.25s; font-family: 'DM Sans', sans-serif; }
+  .btn-teal:hover { background: var(--teal); }
+  .btn-outline-w { padding: 1rem 2.5rem; background: transparent; color: rgba(250,247,242,0.6); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400; border: 0.5px solid rgba(250,247,242,0.2); cursor: pointer; border-radius: 2px; transition: all 0.25s; font-family: 'DM Sans', sans-serif; }
+  .btn-outline-w:hover { border-color: rgba(250,247,242,0.5); color: rgba(250,247,242,0.9); }
+
+  /* FOOTER */
+  footer { padding: 1.75rem 3.5rem; border-top: 0.5px solid rgba(250,247,242,0.06); background: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.65rem; color: rgba(250,247,242,0.25); letter-spacing: 0.1em; }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: rgba(93,202,165,0.5); }
+
+  /* ANIMATIONS */
+  .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade.in { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
+    .hero-watermark { display: none; }
+    .hero-right { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .w7, .w5, .w4, .w8 { grid-column: span 12; }
+    .timeline::before { left: 0; }
+    .tl-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .tl-dot { left: 0; top: 1.5rem; }
+    .tl-date { text-align: left; padding-left: 1.5rem; }
+    .tl-body { padding-left: 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; text-align: center; }
+    .contact-row { gap: 2rem; }
+    .contact-divider-v { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-dot"></div>
+    <span class="nav-name">Pratik Kurmi</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#timeline">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-watermark">Design</div>
+  <div class="hero-left fade">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span class="hero-badge-text">Available for Projects</span>
+    </div>
+    <h1 class="hero-h1">Pratik<br><em>Kurmi</em></h1>
+    <p class="hero-role">Senior Graphic Designer — 4.5 Years</p>
+    <div class="hero-line"></div>
+    <p class="hero-bio">Creative graphic designer crafting bold visual identities, print & digital media, and motion graphics. Currently Sr. Designer at ICON Horticulture, Ahmedabad.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View My Work</button>
+      <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Let's Talk →</button>
+    </div>
+  </div>
+  <div class="hero-right fade">
+    <div class="hero-img-box">
+      <img src="./Pratik%20Image/Pratik.jpeg" alt="Pratik Kurmi">
+    </div>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">4.5</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Companies Served</div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-title">— Career Journey</div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <span class="exp-company">ICON Horticulture Pvt. Ltd.</span>
+        <span class="exp-period">2025 – Now</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <span class="exp-company">Weboon Technologies</span>
+        <span class="exp-period">2023 – 2025</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <span class="exp-company">Vagad Agro Service</span>
+        <span class="exp-period">2022 – 2023</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <span class="exp-company">Gujarat Council of Science & Tech</span>
+        <span class="exp-period">2021 – 2022</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <span class="sec-label fade">— Who I Am</span>
+  <h2 class="sec-title fade">Craft, <em>clarity</em><br>& commitment</h2>
+  <div class="about-grid">
+    <div class="fade">
+      <div class="about-text">
+        <p>I'm Pratik Kurmi — a Senior Graphic Designer from Ahmedabad with 4.5 years of hands-on experience across print, digital, branding, and motion. Trained at MAAC Animation and currently pursuing B.Sc & M.Sc in Animation & Game Design at Gandhinagar University.</p>
+        <p>My design philosophy is simple: every visual should communicate with clarity and leave an impression. Whether it's a brand identity for an agri-tech company or an animated sequence for a tech startup, I bring the same level of precision to each project.</p>
+        <p>I've had the privilege of working across diverse industries — science & technology, agriculture, software, and horticulture — giving me a uniquely versatile design perspective.</p>
+      </div>
+      <div class="about-highlight">
+        <p>"Design is not just what it looks like — it is how it works, feels, and endures."</p>
+      </div>
+    </div>
+    <div class="fade">
+      <div class="edu-title">— Education</div>
+      <div class="edu-item">
+        <div class="edu-year">2025 – Present</div>
+        <div class="edu-name">B.Sc & M.Sc (Integrated) Animation & Game Design — Gandhinagar University</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2023</div>
+        <div class="edu-name">Program in Print, Web & 3D Animation — MAAC Animation</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2024</div>
+        <div class="edu-name">12th Standard — NIOS</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2018</div>
+        <div class="edu-name">10th Standard — Jay Somnath English Medium School</div>
+      </div>
+      <div class="lang-section">
+        <div class="edu-title">— Languages</div>
+        <div class="lang-tags">
+          <span class="lang-tag">English</span>
+          <span class="lang-tag">Hindi</span>
+          <span class="lang-tag">Gujarati</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="sec-label fade">— Expertise</span>
+  <h2 class="sec-title fade">Skills that <em>deliver</em></h2>
+  <p class="skills-intro fade">A complete visual toolkit — from the first sketch of a logo to a finished motion sequence.</p>
+  <div class="skills-grid">
+    <div class="skill-card fade">
+      <div class="skill-num">01</div>
+      <div class="skill-name">Graphic Design</div>
+      <div class="skill-desc">Core visual communication — layouts, compositions, and visual hierarchies that speak.</div>
+    </div>
+    <div class="skill-card fade">
+      <div class="skill-num">02</div>
+      <div class="skill-name">Typography</div>
+      <div class="skill-desc">Type selection, pairing and setting that gives every project a distinct voice.</div>
+    </div>
+    <div class="skill-card fade">
+      <div class="skill-num">03</div>
+      <div class="skill-name">Branding & Identity</div>
+      <div class="skill-desc">Logo marks, brand systems, and identity guidelines built to endure across every touchpoint.</div>
+    </div>
+    <div class="skill-card fade">
+      <div class="skill-num">04</div>
+      <div class="skill-name">Print & Digital Media</div>
+      <div class="skill-desc">Brochures, banners, social content, packaging — designed for both screen and press.</div>
+    </div>
+    <div class="skill-card fade">
+      <div class="skill-num">05</div>
+      <div class="skill-name">Video Editing</div>
+      <div class="skill-desc">Clean, purposeful video production and motion graphics that bring stories to life.</div>
+    </div>
+    <div class="skill-card fade">
+      <div class="skill-num">06</div>
+      <div class="skill-name">3D & Animation</div>
+      <div class="skill-desc">MAAC-trained in 3D design and animation — adding depth and dimension to visuals.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <span class="sec-label fade">— Portfolio</span>
+  <h2 class="sec-title fade">Selected <em>work</em></h2>
+  <p class="work-note fade">
+    A curated collection of my recent projects spanning 3D animation, brand identity, packaging, and digital media.
+  </p>
+  <div class="work-slider-container">
+
+    <div class="work-category">
+      <h3 class="work-cat-title fade">� 3D Images</h3>
+      <div class="work-slider">
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Dome%20Shade%20Net%20House/1.jpg" loading="lazy" alt="1">
+          <div class="slide-caption">1</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Dome%20Shade%20Net%20House/2.jpg" loading="lazy" alt="2">
+          <div class="slide-caption">2</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Dome%20Shade%20Net%20House/3.jpg" loading="lazy" alt="3">
+          <div class="slide-caption">3</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Dome%20Shade%20Net%20House/4.jpg" loading="lazy" alt="4">
+          <div class="slide-caption">4</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Dome%20Shade%20Net%20House/5.jpg" loading="lazy" alt="5">
+          <div class="slide-caption">5</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Dome%20Shade%20Net%20House/6.jpg" loading="lazy" alt="6">
+          <div class="slide-caption">6</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Dome%20Shade%20Net%20House/7.jpg" loading="lazy" alt="7">
+          <div class="slide-caption">7</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Dome%20Shade%20Net%20House/8.jpg" loading="lazy" alt="8">
+          <div class="slide-caption">8</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Flat%20Shade%20Net%20House/1.jpg" loading="lazy" alt="1">
+          <div class="slide-caption">1</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Flat%20Shade%20Net%20House/2.jpg" loading="lazy" alt="2">
+          <div class="slide-caption">2</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Flat%20Shade%20Net%20House/3.jpg" loading="lazy" alt="3">
+          <div class="slide-caption">3</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Flat%20Shade%20Net%20House/4.jpg" loading="lazy" alt="4">
+          <div class="slide-caption">4</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Flat%20Shade%20Net%20House/5.jpg" loading="lazy" alt="5">
+          <div class="slide-caption">5</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Flat%20Shade%20Net%20House/6.jpg" loading="lazy" alt="6">
+          <div class="slide-caption">6</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Flat%20Shade%20Net%20House/7.jpg" loading="lazy" alt="7">
+          <div class="slide-caption">7</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20Flat%20Shade%20Net%20House/8.jpg" loading="lazy" alt="8">
+          <div class="slide-caption">8</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20NHVP%20Shade%20Net%20House/1.jpg" loading="lazy" alt="1">
+          <div class="slide-caption">1</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20NHVP%20Shade%20Net%20House/2.jpg" loading="lazy" alt="2">
+          <div class="slide-caption">2</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20NHVP%20Shade%20Net%20House/3.jpg" loading="lazy" alt="3">
+          <div class="slide-caption">3</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/3D%20Images/ICON%20NHVP%20Shade%20Net%20House/4.jpg" loading="lazy" alt="4">
+          <div class="slide-caption">4</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-category">
+      <h3 class="work-cat-title fade">� 3D Video</h3>
+      <div class="work-slider">
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Dome%20Shade%20Net%20House/1.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">1</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Dome%20Shade%20Net%20House/2.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">2</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Dome%20Shade%20Net%20House/3.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">3</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Dome%20Shade%20Net%20House/4.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">4</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Dome%20Shade%20Net%20House/Dome%20Nethouse.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">Dome Nethouse</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Flat%20Shade%20Net%20House/1.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">1</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Flat%20Shade%20Net%20House/2.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">2</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Flat%20Shade%20Net%20House/3.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">3</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Flat%20Shade%20Net%20House/4.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">4</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20Flat%20Shade%20Net%20House/Flat%20Net%203D%20V180.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">Flat Net 3D V180</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20NHVP%20Shade%20Net%20House/12.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">12</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20NHVP%20Shade%20Net%20House/13.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">13</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20NHVP%20Shade%20Net%20House/14.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">14</div>
+        </div>
+        <div class="work-slide fade">
+          <video src="./Pratik%20Work/3D%20Video/ICON%20NHVP%20Shade%20Net%20House/NVPH%20Net%203D%20V180.mp4" autoplay loop muted playsinline></video>
+          <div class="slide-caption">NVPH Net 3D V180</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-category">
+      <h3 class="work-cat-title fade">� Hoarding Advertising Design</h3>
+      <div class="work-slider">
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Hoarding%20Advertising%20Design/Gujcost%20Hoarding%20Advertising%20Design%201.webp" loading="lazy" alt="Gujcost Hoarding Advertising Design 1">
+          <div class="slide-caption">Gujcost Hoarding Advertising Design 1</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Hoarding%20Advertising%20Design/Gujcost%20Hoarding%20Advertising%20Design%202.webp" loading="lazy" alt="Gujcost Hoarding Advertising Design 2">
+          <div class="slide-caption">Gujcost Hoarding Advertising Design 2</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Hoarding%20Advertising%20Design/Gujcost%20Hoarding%20Advertising%20Design.webp" loading="lazy" alt="Gujcost Hoarding Advertising Design">
+          <div class="slide-caption">Gujcost Hoarding Advertising Design</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Hoarding%20Advertising%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.01%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.01 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.01 PM</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Hoarding%20Advertising%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.04%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.04 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.04 PM</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Hoarding%20Advertising%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.06%20PM%20(1).jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.06 PM (1)">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.06 PM (1)</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Hoarding%20Advertising%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.06%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.06 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.06 PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-category">
+      <h3 class="work-cat-title fade">� Logo Design</h3>
+      <div class="work-slider">
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Logo%20Design/Kind%20Cozy.webp" loading="lazy" alt="Kind Cozy">
+          <div class="slide-caption">Kind Cozy</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Logo%20Design/MKM.webp" loading="lazy" alt="MKM">
+          <div class="slide-caption">MKM</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Logo%20Design/NK.webp" loading="lazy" alt="NK">
+          <div class="slide-caption">NK</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Logo%20Design/Prakruti%20Mitra.webp" loading="lazy" alt="Prakruti Mitra">
+          <div class="slide-caption">Prakruti Mitra</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Logo%20Design/Shiv%20Chhaya.webp" loading="lazy" alt="Shiv Chhaya">
+          <div class="slide-caption">Shiv Chhaya</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-category">
+      <h3 class="work-cat-title fade">� News Paper Ad</h3>
+      <div class="work-slider">
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/News%20Paper%20Ad/GUJCOST%201.webp" loading="lazy" alt="GUJCOST 1">
+          <div class="slide-caption">GUJCOST 1</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/News%20Paper%20Ad/GUJCOST%202.webp" loading="lazy" alt="GUJCOST 2">
+          <div class="slide-caption">GUJCOST 2</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/News%20Paper%20Ad/GUJCOST.webp" loading="lazy" alt="GUJCOST">
+          <div class="slide-caption">GUJCOST</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-category">
+      <h3 class="work-cat-title fade">� Prenting Design</h3>
+      <div class="work-slider">
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Prenting%20Design/WhatsApp%20Image%202026-04-09%20at%202.29.55%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.29.55 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.29.55 PM</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Prenting%20Design/WhatsApp%20Image%202026-04-09%20at%202.29.56%20PM%20(1).jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.29.56 PM (1)">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.29.56 PM (1)</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Prenting%20Design/WhatsApp%20Image%202026-04-09%20at%202.29.57%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.29.57 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.29.57 PM</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Prenting%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.00%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.00 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.00 PM</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Prenting%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.07%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.07 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.07 PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-category">
+      <h3 class="work-cat-title fade">� Product Design</h3>
+      <div class="work-slider">
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/Face%20wash%20Water%20melon%20Mock%20up.webp" loading="lazy" alt="Face wash Water melon Mock up">
+          <div class="slide-caption">Face wash Water melon Mock up</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/Florena%20Wax%20Packaging.webp" loading="lazy" alt="Florena Wax Packaging">
+          <div class="slide-caption">Florena Wax Packaging</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/Girswad%2015L%20Oil%20Packaging.webp" loading="lazy" alt="Girswad 15L Oil Packaging">
+          <div class="slide-caption">Girswad 15L Oil Packaging</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/Girswad%205L%20Oil%20Packaging.webp" loading="lazy" alt="Girswad 5L Oil Packaging">
+          <div class="slide-caption">Girswad 5L Oil Packaging</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/Mrugraj%20Product%20Packaging.webp" loading="lazy" alt="Mrugraj Product Packaging">
+          <div class="slide-caption">Mrugraj Product Packaging</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/WhatsApp%20Image%202026-04-09%20at%202.29.56%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.29.56 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.29.56 PM</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.02%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.02 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.02 PM</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.03%20PM%20(1).jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.03 PM (1)">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.03 PM (1)</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.03%20PM.jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.03 PM">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.03 PM</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Product%20Design/WhatsApp%20Image%202026-04-09%20at%202.30.04%20PM%20(1).jpeg" loading="lazy" alt="WhatsApp Image 2026-04-09 at 2.30.04 PM (1)">
+          <div class="slide-caption">WhatsApp Image 2026-04-09 at 2.30.04 PM (1)</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-category">
+      <h3 class="work-cat-title fade">� Social Media Post design</h3>
+      <div class="work-slider">
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Social%20Media%20Post%20design/Florena%20Post%201.webp" loading="lazy" alt="Florena Post 1">
+          <div class="slide-caption">Florena Post 1</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Social%20Media%20Post%20design/Florena%20Post.webp" loading="lazy" alt="Florena Post">
+          <div class="slide-caption">Florena Post</div>
+        </div>
+        <div class="work-slide fade">
+          <img src="./Pratik%20Work/Social%20Media%20Post%20design/Heerglobal.webp" loading="lazy" alt="Heerglobal">
+          <div class="slide-caption">Heerglobal</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section id="timeline">
+  <span class="sec-label fade">— Experience</span>
+  <h2 class="sec-title fade">Where I've <em>worked</em></h2>
+  <div class="timeline">
+    <div class="tl-item fade">
+      <div class="tl-date"><span>Current</span>Sep 2025 – Present</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-company">ICON Horticulture Project Developers Pvt. Ltd.</div>
+        <div class="tl-role">Senior Graphic Designer</div>
+        <div class="tl-desc">Leading all visual communication — brand identity, marketing materials, digital content, and print production for a growing horticulture enterprise.</div>
+      </div>
+    </div>
+    <div class="tl-item fade">
+      <div class="tl-date"><span>2 Years</span>Aug 2023 – Jul 2025</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-company">Weboon Technologies</div>
+        <div class="tl-role">Senior Graphic Designer</div>
+        <div class="tl-desc">Designed UI/UX assets, brand systems, motion graphics, and social content for a tech product company. Promoted to Senior role within the first year.</div>
+      </div>
+    </div>
+    <div class="tl-item fade">
+      <div class="tl-date"><span>1.5 Years</span>Mar 2022 – Aug 2023</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-company">Vagad Agro Service</div>
+        <div class="tl-role">Graphic Designer</div>
+        <div class="tl-desc">Created branding, packaging, and print media for agricultural products. Developed visual language for an industry with high trust requirements.</div>
+      </div>
+    </div>
+    <div class="tl-item fade">
+      <div class="tl-date"><span>9 Months</span>Jul 2021 – Mar 2022</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-company">Gujarat Council of Science and Technologies</div>
+        <div class="tl-role">Graphic Designer</div>
+        <div class="tl-desc">Produced editorial layouts, infographics, and communication materials for a government science body. First professional design role — built core production skills.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <span class="sec-label fade">— Let's Connect</span>
+  <h2 class="sec-title fade">Ready to create<br><em>something great?</em></h2>
+  <p class="contact-sub fade">Open to freelance projects, full-time opportunities, and creative collaborations.</p>
+  <div class="contact-row fade">
+    <div class="contact-item">
+      <div class="contact-item-label">Email</div>
+      <div class="contact-item-value"><a href="mailto:pratikkurmi20@gmail.com">pratikkurmi20@gmail.com</a></div>
+    </div>
+    <div class="contact-divider-v"></div>
+    <div class="contact-item">
+      <div class="contact-item-label">Phone</div>
+      <div class="contact-item-value">+91 76002 90172</div>
+    </div>
+    <div class="contact-divider-v"></div>
+    <div class="contact-item">
+      <div class="contact-item-label">Location</div>
+      <div class="contact-item-value">Ahmedabad, Gujarat</div>
+    </div>
+  </div>
+  <div class="contact-cta-row fade">
+    <a href="mailto:pratikkurmi20@gmail.com" class="btn-teal">Send Me an Email</a>
+    <button class="btn-outline-w" onclick="window.print()">Download / Print Resume</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Pratik Kurmi. All rights reserved.</span>
+  <span class="footer-brand">P.K.</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 90);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+  // LIGHTBOX LOGIC
+  const lightbox = document.createElement('div');
+  lightbox.id = 'lightbox';
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = `
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="Zoomed Image">
+    <video class="lightbox-video" id="lightbox-video" src="" controls autoplay loop playsinline></video>
+  `;
+  document.body.appendChild(lightbox);
+
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxVideo = document.getElementById('lightbox-video');
+  const closeBtn = document.querySelector('.lightbox-close');
+
+  document.querySelectorAll('.work-slide img, .work-slide video').forEach(media => {
+    media.addEventListener('click', () => {
+      lightbox.classList.add('show');
+      if (media.tagName.toLowerCase() === 'img') {
+        lightboxImg.src = media.src;
+        lightboxImg.style.display = 'block';
+        lightboxVideo.style.display = 'none';
+        lightboxVideo.pause();
+      } else {
+        lightboxVideo.src = media.src;
+        lightboxVideo.style.display = 'block';
+        lightboxImg.style.display = 'none';
+        lightboxVideo.play();
+      }
+    });
+  });
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('show');
+    setTimeout(() => {
+      lightboxImg.style.display = 'none';
+      lightboxVideo.style.display = 'none';
+      lightboxVideo.pause();
+      lightboxImg.src = '';
+      lightboxVideo.src = '';
+    }, 300);
+  };
+
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
